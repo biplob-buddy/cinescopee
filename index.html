@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- HTML5 document: the STRUCTURE of the CineScope website -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- needed for mobile layouts -->
+  <title>CineScope – Discover Your Next Favourite Show</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- Header: text logo + navigation (menu button is only visible on mobile) -->
+  <header class="site-header">
+    <a class="logo" href="#top">Cine<span class="scope">Scope</span><span class="dot"></span></a>
+    <button id="menu-button" class="menu-button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#search">Search</a></li>
+        <li><a href="#featured-section">Featured</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: cinematic banner with headline, welcome text and search -->
+    <section class="hero" id="search">
+      <div class="hero-inner">
+        <p class="eyebrow">Premium TV show discovery</p>
+        <h1>Discover Your <em>Next Favourite</em> Show</h1>
+        <p class="lead">Welcome to CineScope. Search thousands of TV shows and explore posters, ratings, genres and full stories.</p>
+
+        <form id="search-form" role="search">
+          <label for="search-input" class="sr-only">Search for a TV show</label>
+          <div class="search-row">
+            <input type="search" id="search-input" list="suggestions" placeholder="Search a show, e.g. Breaking Bad" autocomplete="off" required>
+            <datalist id="suggestions"></datalist>
+            <button type="submit" class="btn-primary">Search</button>
+            <button type="button" id="clear-button" class="btn-ghost">Clear</button>
+          </div>
+        </form>
+
+        <p class="chips-label">Try searching for:</p>
+        <div class="chips">
+          <button type="button" class="chip">Breaking Bad</button>
+          <button type="button" class="chip">Doctor Who</button>
+          <button type="button" class="chip">Sherlock</button>
+          <button type="button" class="chip">The Office</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured shows: loaded from the TVMaze API when the page opens -->
+    <section class="section" id="featured-section">
+      <h2>Featured shows</h2>
+      <p class="muted">A hand-picked selection, loaded live from TVMaze.</p>
+      <div id="featured" class="results-grid"></div>
+    </section>
+
+    <!-- Results: filled in by JavaScript -->
+    <section class="results-section" id="results-section">
+      <h2>Search results</h2>
+      <p id="status" role="status" aria-live="polite">Search for a show to see results here.</p>
+      <div id="spinner" class="spinner" hidden></div>
+
+      <!-- Filter and sort controls (shown after a successful search) -->
+      <div id="toolbar" class="toolbar" hidden>
+        <div>
+          <label for="genre-filter">Genre</label>
+          <select id="genre-filter"></select>
+        </div>
+        <div>
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select">
+            <option value="match">Best match</option>
+            <option value="rating">Highest rating</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="results" class="results-grid"></div>
+    </section>
+
+    <!-- About section -->
+    <section class="section about" id="about">
+      <h2>About CineScope</h2>
+      <p>CineScope is a student project built for the Introduction to Web Design module. It uses HTML, CSS and JavaScript to search the free TVMaze API and show real information about TV shows: posters, genres, ratings, languages and descriptions. No information on this site is invented.</p>
+    </section>
+  </main>
+
+  <!-- Details view: the built-in <dialog> element gives a pop-up with Esc-to-close -->
+  <dialog id="details" aria-labelledby="details-title">
+    <button id="close-details" class="close-button" aria-label="Close details">✕</button>
+    <div id="details-content" class="details-content"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>CineScope – student project for Introduction to Web Design. Data from the <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVMaze API</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

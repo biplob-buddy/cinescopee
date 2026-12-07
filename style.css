@@ -1,0 +1,153 @@
+/* style.css – the look of CineScope. Written MOBILE-FIRST:
+   the base styles are for phones, media queries add features for bigger screens. */
+
+:root {
+  --bg: #0a0d1a;          /* deep navy background */
+  --surface: #131830;     /* cards and panels */
+  --line: #263055;
+  --text: #f4f2fa;
+  --muted: #b4bad0;
+  --accent: #a78bfa;      /* light electric purple (text, borders) */
+  --purple: #7c3aed;      /* electric purple (buttons) */
+  --gold: #f5c542;        /* soft gold (ratings, logo detail) */
+  --serif: Georgia, "Times New Roman", serif;   /* headings */
+  --sans: "Segoe UI", Roboto, Arial, sans-serif; /* body text */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 var(--sans); overflow-x: hidden; }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+
+/* Hidden visually but still read by screen readers */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---------- Header (Flexbox) ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  padding: 0.8rem 1.2rem;
+  background: rgba(10, 13, 26, 0.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font: bold 1.7rem var(--serif); letter-spacing: 1px; color: var(--text); text-decoration: none; }
+.scope { color: var(--accent); }
+.dot { display: inline-block; width: 0.5rem; height: 0.5rem; margin-left: 3px; border-radius: 50%; background: var(--gold); }
+.menu-button { background: none; border: 1px solid var(--line); color: var(--text); padding: 0.5rem 1rem; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+.main-nav { display: none; width: 100%; }          /* hidden on mobile until Menu is pressed */
+.main-nav.open { display: block; }
+.main-nav ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.main-nav a { display: block; padding: 0.7rem 0; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); transition: color 0.2s; }
+.main-nav a:hover { color: var(--accent); }
+
+/* ---------- Hero ---------- */
+.hero {
+  /* To use a photo: save a free-to-use image as assets/images/hero.jpg.
+     If the file is missing, the gradients below are shown instead. */
+  background:
+    linear-gradient(180deg, rgba(10,13,26,0.55) 0%, var(--bg) 100%),
+    radial-gradient(circle at 20% 20%, rgba(124,58,237,0.45), transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(245,197,66,0.14), transparent 50%),
+    url("assets/images/hero.jpg") center / cover no-repeat;
+  padding: 3.5rem 1.2rem 3rem; text-align: center;
+}
+.hero-inner { max-width: 760px; margin: 0 auto; }
+.eyebrow { text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; color: var(--accent); margin: 0; }
+.hero h1 { font-size: 2.3rem; margin: 0.5rem 0 1rem; }
+.hero h1 em { color: var(--accent); }
+.lead { color: var(--muted); font-size: 1.05rem; }
+
+.search-row { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+input[type="search"] {
+  padding: 1rem 1.2rem; font-size: 1rem; border-radius: 10px;
+  border: 2px solid var(--line); background: rgba(24,21,35,0.9); color: var(--text);
+}
+input[type="search"]:focus { border-color: var(--accent); }
+button { font: inherit; cursor: pointer; transition: transform 0.2s, background 0.2s, box-shadow 0.2s; }
+.btn-primary { padding: 1rem 1.6rem; font-weight: bold; border: none; border-radius: 10px; background: var(--purple); color: #fff; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(124,58,237,0.55); }
+.btn-ghost { padding: 1rem 1.4rem; border-radius: 10px; background: transparent; color: var(--text); border: 2px solid var(--line); }
+.btn-ghost:hover { border-color: var(--accent); }
+.chips-label { color: var(--muted); font-size: 0.9rem; margin: 1.5rem 0 0.5rem; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.chip { padding: 0.4rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Results ---------- */
+.results-section { max-width: 1200px; margin: 0 auto; padding: 2rem 1.2rem 3rem; scroll-margin-top: 4rem; }
+#status { color: var(--muted); }
+#status.error { color: #ff9a9a; }
+
+.spinner { width: 42px; height: 42px; margin: 1rem auto; border: 4px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.toolbar label { display: block; font-size: 0.85rem; color: var(--muted); }
+select { padding: 0.6rem; border-radius: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--line); font-size: 1rem; }
+
+/* CSS Grid: 2 columns on phones; more columns on bigger screens (see media queries) */
+.results-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column;
+  opacity: 0; animation: fadeUp 0.5s ease forwards;       /* gentle entrance */
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,0.55); border-color: var(--accent); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.card img, .no-poster { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }   /* keeps poster proportions */
+.no-poster { display: flex; align-items: center; justify-content: center; background: #1c2242; color: var(--muted); text-align: center; padding: 1rem; }
+.card-body { padding: 0.8rem; display: flex; flex-direction: column; flex: 1; }
+.card h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.card p { margin: 0.2rem 0; font-size: 0.85rem; color: var(--muted); }
+.card .rating { color: var(--gold); font-weight: bold; }
+.card .summary { display: none; }                           /* shown from tablet size upwards */
+.card .view-btn { margin-top: auto; padding: 0.5rem; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); }
+.card .view-btn:hover { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+/* ---------- Details dialog ---------- */
+dialog { width: min(900px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); }
+dialog::backdrop { background: rgba(0,0,0,0.8); }
+.close-button { position: sticky; top: 0.5rem; float: right; margin: 0.5rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--text); z-index: 2; }
+.close-button:hover { border-color: var(--accent); }
+.details-content { display: flex; flex-direction: column; gap: 1.2rem; padding: 1.2rem; }
+.details-content img, .details-content .no-poster { width: 70%; max-width: 280px; margin: 0 auto; border-radius: 12px; }
+.details-content h2 { margin: 0 0 0.5rem; font-size: 1.8rem; }
+.details-content dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 1rem 0; }
+.details-content dt { color: var(--muted); }
+.details-content dd { margin: 0; }
+
+.section { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.2rem 0; scroll-margin-top: 4rem; }
+.muted { color: var(--muted); }
+.about p { max-width: 70ch; color: var(--muted); }
+.site-footer { text-align: center; padding: 1.5rem 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Media queries: add features as the screen gets bigger ---------- */
+@media (min-width: 600px) {                                /* tablets */
+  .search-row { flex-direction: row; }
+  input[type="search"] { flex: 1; }
+  .hero h1 { font-size: 3.2rem; }
+  .results-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+  .card .summary { display: block; }
+  .card-body { padding: 1rem; }
+  .details-content { flex-direction: row; padding: 2rem; }
+  .details-content img, .details-content .no-poster { width: 280px; margin: 0; flex-shrink: 0; align-self: flex-start; }
+}
+@media (min-width: 900px) {                                /* laptops and desktops */
+  .menu-button { display: none; }
+  .main-nav { display: block; width: auto; }
+  .main-nav ul { display: flex; gap: 2rem; margin: 0; }
+  .main-nav a { border: none; padding: 0; }
+  .site-header { padding: 1rem 3rem; }
+  .hero { padding: 6rem 1.2rem 5rem; }
+  .hero h1 { font-size: 4rem; }
+}
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .card { opacity: 1; }
+}
